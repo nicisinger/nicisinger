@@ -237,6 +237,7 @@
     'events.v2.p':  { de: '60 Jahre Firmenjubiläum',        en: '60th Company Anniversary' },
     'events.v4.p':  { de: 'Messe Reel',                     en: 'Trade Fair Reel' },
     'events.v6.p':  { de: 'Club Debüt im Nachtigall',       en: 'Club Debut at Nachtigall' },
+    'events.v8.p':  { de: 'Der Lichterwald',                en: 'The Forest of Lights' },
 
     /* ── retreats.html ───────────────────────────────────────── */
     'retreats.detail.h2': { de: 'Marmeladenglasmomente eingefangen in Bewegtbild.', en: 'Jam jar moments captured in moving image.' },
