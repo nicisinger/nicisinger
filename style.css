@@ -3408,3 +3408,82 @@ main.about {
     margin-bottom: 36px;
   }
 }
+
+/* ==============================
+   Videotitel auf Handy & Tablet
+   Der Titel steht unter dem Thumbnail und fährt beim Scrollen
+   dahinter hervor (assets/video-titles.js setzt --p von 0 bis 1).
+============================== */
+@font-face {
+  font-family: 'Inter Titel';
+  src: url('assets/fonts/inter-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@media (max-width: 768px), (hover: none) {
+  .video-item,
+  .video-item.instagram-preview,
+  .video-item.youtube-preview {
+    display: block;
+    aspect-ratio: auto;
+    overflow: visible;
+    isolation: isolate;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    text-decoration: none;
+  }
+
+  .video-item.instagram-preview img,
+  .video-item.youtube-preview img {
+    inset: 0 0 auto 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+
+  .video-text-overlay {
+    position: static;
+    display: block;
+    height: auto;
+    padding: 16px 4px 0;
+    text-align: left;
+    background: none;
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .video-text-overlay h3 {
+    font-family: 'Inter Titel', 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #111;
+    margin-bottom: 5px;
+  }
+
+  .video-text-overlay p {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #666;
+  }
+
+  .titles-scroll .video-text-overlay {
+    transform: translateY(calc((var(--p, 0) - 1) * 100% - (1 - var(--p, 0)) * 12px));
+    transition: none;
+    will-change: transform;
+  }
+
+  /* Cookie-Hinweis nur über dem Bild, nicht über dem Titel */
+  .cc-yt-overlay {
+    bottom: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+  }
+}
