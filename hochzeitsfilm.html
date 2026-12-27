@@ -63,7 +63,7 @@
     .lp-btn:hover { background: #f2c94c; border-color: #f2c94c; transform: translateY(-2px); }
     .lp-btn--dark { background: #111; color: #F7F4EA; border-color: #111; }
     .lp-btn--dark:hover { background: #f2c94c; border-color: #f2c94c; color: #111; }
-    .lp-scroll-hint { margin-top: 26px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .lp-hero-price { margin-top: 22px; font-size: 17px; font-weight: 500; }
 
     /* ---------- Vertrauensleiste ---------- */
     .lp-trust { border-bottom: 1px solid rgba(17,17,17,.1); }
@@ -131,6 +131,34 @@
     .lp-step strong { display: block; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
     .lp-step span { font-size: 14px; font-weight: 300; line-height: 1.7; }
 
+    /* ---------- Pakete & Preise ---------- */
+    .lp-prices { padding-top: 0; }
+    .lp-packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 50px; }
+    .lp-package { display: flex; flex-direction: column; padding: 34px 28px 30px; border: 1px solid #cfcbbb; }
+    .lp-package h3 { font-size: 18px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .lp-package-for { font-size: 15px; font-weight: 300; margin-top: 6px; min-height: 3.2em; color: #55534b; }
+    .lp-package-price { font-size: 40px; font-weight: 600; line-height: 1.1; margin-top: 18px; white-space: nowrap; }
+    .lp-package-tax { font-size: 14px; font-weight: 300; color: #55534b; }
+    .lp-package ul { list-style: none; margin: 24px 0 30px; }
+    .lp-package li { padding: 10px 0; border-top: 1px solid #dcd8c8; font-size: 15px; font-weight: 300; }
+    .lp-package li b { font-weight: 500; }
+    .lp-package .lp-btn { margin-top: auto; padding: 16px 12px; text-align: center; }
+    .lp-package:not(.lp-package--dark) .lp-btn:not(:hover) { background: transparent; border-color: #111; }
+    .lp-package--dark { background: #111; color: #F7F4EA; border-color: #111; }
+    .lp-package--dark h3 { color: #f2c94c; }
+    .lp-package--dark .lp-package-for, .lp-package--dark .lp-package-tax { color: #c9c6ba; }
+    .lp-package--dark li { border-color: #3a3a38; }
+
+    /* ---------- Extras ---------- */
+    .lp-extras { padding: 80px 0; border-top: 1px solid rgba(17,17,17,.1); }
+    .lp-extras-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 60px; }
+    .lp-extras .lp-h { text-align: left; margin-bottom: 14px; }
+    .lp-extras p { font-size: 15px; font-weight: 300; line-height: 1.8; }
+    .lp-extras dl div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid #cfcbbb; }
+    .lp-extras dt { font-size: 15px; font-weight: 300; }
+    .lp-extras dd { margin: 0; font-weight: 600; white-space: nowrap; }
+    .lp-extras .lp-price-note { grid-column: 1 / -1; font-size: 14px; color: #55534b; }
+
     /* ---------- Formular ---------- */
     .lp-form-section { background: #eae7dd; }
     .lp-form-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 70px; align-items: center; }
@@ -180,6 +208,9 @@
     @media (max-width: 900px) {
       .lp-split, .lp-form-grid { grid-template-columns: 1fr; }
       .lp-form-grid { gap: 40px; }
+      .lp-packages { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin-left: auto; margin-right: auto; }
+      .lp-package-for { min-height: 0; }
+      .lp-extras-grid { grid-template-columns: minmax(0, 1fr); }
       .lp-form-intro img { display: none; }
       .lp-steps { grid-template-columns: 1fr 1fr; }
       .lp-film-grid { grid-template-columns: 1fr 1fr; }
@@ -194,6 +225,8 @@
       .lp-header-btn { display: none; }
       .lp-wrap { padding: 0 22px; }
       .lp-block { padding: 80px 0; }
+      .lp-prices { padding-top: 0; }
+      .lp-extras { padding: 60px 0; }
       .lp-hero-content { padding-bottom: 16vh; }
       .lp-hero p { font-size: 15px; }
       .lp-film-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -234,7 +267,7 @@
       <h2>Erlebt euren Tag immer und immer wieder.</h2>
       <p>Ich begleite eure Hochzeit unaufdringlich und mit viel Gefühl, damit ihr später auch all die Momente seht, die ihr am Tag selbst gar nicht mitbekommen habt.</p>
       <a href="#anfrage" class="lp-btn">Euer Datum anfragen</a>
-      <span class="lp-scroll-hint">Unverbindlich &amp; kostenlos</span>
+      <span class="lp-hero-price">Hochzeitsfilme ab 1.290&nbsp;€ inkl. MwSt.</span>
     </div>
   </section>
 
@@ -326,6 +359,77 @@
     </div>
   </section>
 
+  <!-- PAKETE & PREISE -->
+  <section class="lp-block lp-prices" id="preise">
+    <div class="lp-wrap">
+      <p class="lp-kicker fade-in">Pakete &amp; Preise</p>
+      <h2 class="lp-h fade-in">Was kostet euer Film?</h2>
+      <p class="lp-lead fade-in">Wählt, wie lange ich euch begleite. Extras nehmt ihr nur dazu, wenn ihr sie wirklich haben möchtet.</p>
+      <div class="lp-packages fade-in">
+        <article class="lp-package">
+          <h3>Trauung</h3>
+          <p class="lp-package-for">Für Standesamt und kleine Hochzeiten</p>
+          <p class="lp-package-price">1.290&nbsp;€</p>
+          <p class="lp-package-tax">inkl. MwSt.</p>
+          <ul>
+            <li><b>Bis 3 Stunden</b> Begleitung</li>
+            <li>Trauung, Sektempfang und Paarshooting</li>
+            <li><b>Highlightfilm</b>, 2 bis 3 Minuten</li>
+            <li>1 Reel für Instagram, ca. 15-30 Sekunden</li>
+          </ul>
+          <a href="#anfrage" class="lp-btn" data-paket="Trauung">Trauung anfragen</a>
+        </article>
+        <article class="lp-package lp-package--dark">
+          <h3>All Day</h3>
+          <p class="lp-package-for">Von der Trauung bis zum Eröffnungstanz</p>
+          <p class="lp-package-price">2.490&nbsp;€</p>
+          <p class="lp-package-tax">inkl. MwSt.</p>
+          <ul>
+            <li><b>Bis 8 Stunden</b> Begleitung</li>
+            <li>Trauung, Paarshooting und Eröffnungstanz</li>
+            <li><b>Highlightfilm</b>, 6 bis 7 Minuten</li>
+            <li>O-Töne von Ehegelübde und Reden, eingebaut in euren Film</li>
+            <li>1 Reel für Instagram, ca. 30 Sekunden</li>
+          </ul>
+          <a href="#anfrage" class="lp-btn" data-paket="All Day">All Day anfragen</a>
+        </article>
+        <article class="lp-package">
+          <h3>Gold</h3>
+          <p class="lp-package-for">Vom Getting Ready bis zur Party</p>
+          <p class="lp-package-price">2.990&nbsp;€</p>
+          <p class="lp-package-tax">inkl. MwSt.</p>
+          <ul>
+            <li><b>Bis 11 Stunden</b> Begleitung</li>
+            <li>Getting Ready, Trauung, Paarshooting, Eröffnungstanz und Party</li>
+            <li><b>Highlightfilm</b>, 8 bis 9 Minuten</li>
+            <li>O-Töne von Ehegelübde und Reden, eingebaut in euren Film</li>
+            <li>1 Reel für Instagram, ca. 30 Sekunden</li>
+          </ul>
+          <a href="#anfrage" class="lp-btn" data-paket="Gold">Gold anfragen</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRAS -->
+  <section class="lp-extras">
+    <div class="lp-wrap lp-extras-grid fade-in">
+      <div>
+        <h2 class="lp-h">Einfach dazunehmen</h2>
+        <p>Alle Extras könnt ihr zu jedem Paket buchen, einzeln oder zusammen.</p>
+      </div>
+      <dl>
+        <div><dt>Drohnenflug, je nach Wetter und Location</dt><dd>190&nbsp;€</dd></div>
+        <div><dt>Zusätzlicher Trailer zum Film, ca. 1 Minute</dt><dd>300&nbsp;€</dd></div>
+        <div><dt>Reden in voller Länge als eigenes Video</dt><dd>150&nbsp;€</dd></div>
+        <div><dt>Zusätzliches Reel, ca. 30 Sekunden</dt><dd>150&nbsp;€</dd></div>
+        <div><dt>Custom Design Holzbox mit USB-Stick</dt><dd>50&nbsp;€</dd></div>
+        <div><dt>Jede weitere Stunde Begleitung, auch spontan am Tag</dt><dd>250&nbsp;€</dd></div>
+      </dl>
+      <p class="lp-price-note">Alle Preise inkl. MwSt., zzgl. Fahrtkosten von 0,33&nbsp;€ pro Kilometer. Die ersten 15&nbsp;km ab Köln sind inklusive. Mit 30&nbsp;% Anzahlung ist euer Datum fest reserviert.</p>
+    </div>
+  </section>
+
   <!-- ANFRAGE -->
   <section class="lp-block lp-form-section" id="anfrage">
     <div class="lp-wrap lp-form-grid">
@@ -347,6 +451,15 @@
         <div class="lp-field"><label for="lpDate">Hochzeitsdatum</label><input type="text" id="lpDate" name="Hochzeitsdatum" placeholder="TT.MM.JJJJ oder z. B. Sommer 2027" required></div>
         <div class="lp-field"><label for="lpPlace">Ort / Location</label><input type="text" id="lpPlace" name="Location" placeholder="z. B. Köln, Schloss …" required></div>
         <div class="lp-field lp-field--full"><label for="lpPhone">Telefon</label><input type="tel" id="lpPhone" name="Telefon" placeholder="+49 …" autocomplete="tel" required></div>
+        <div class="lp-field lp-field--full"><label for="lpPackage">Welches Paket passt zu euch?</label>
+          <select id="lpPackage" name="Paket">
+            <option value="Keine Angabe">Bitte auswählen</option>
+            <option>Trauung</option>
+            <option>All Day</option>
+            <option>Gold</option>
+            <option>Wir sind noch unsicher</option>
+          </select>
+        </div>
         <div class="lp-field lp-field--full"><label for="lpMsg">Erzählt mir von eurer Hochzeit <em>(optional)</em></label><textarea id="lpMsg" name="message" rows="4" placeholder="Wie viele Gäste, freie Trauung, was euch wichtig ist …"></textarea></div>
 
         <p class="lp-consent">Mit dem Absenden willigt ihr ein, dass eure Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz">Datenschutzerklärung</a>.</p>
@@ -459,6 +572,12 @@
   function closeVideo() { vModal.style.display = 'none'; vFrame.src = ''; }
   document.getElementById('lpVideoClose').addEventListener('click', closeVideo);
   vModal.addEventListener('click', function (e) { if (e.target === vModal) closeVideo(); });
+
+  /* Klick auf ein Paket wählt es im Formular vor */
+  var paket = document.getElementById('lpPackage');
+  document.querySelectorAll('[data-paket]').forEach(function (a) {
+    a.addEventListener('click', function () { paket.value = a.dataset.paket; });
+  });
 
   /* Formular absenden */
   var form = document.getElementById('lpForm');
