@@ -67,6 +67,11 @@
     @media (max-width: 768px) {
       #hamburger-fixed { display: flex; }
       .hamburger { display: none !important; }
+      /* Hero füllt den Handybildschirm (54px = Header) */
+      .start .hero-video {
+        height: calc(100vh - 54px);
+        height: calc(100svh - 54px);
+      }
       .portfolio-detail.fade-in-section {
         opacity: 1;
         transform: none;
@@ -135,11 +140,13 @@
 
   <section class="hero-video">
   <video class="preview-video" 
-         src="assets/intro.mp4" 
          autoplay 
          muted 
          loop 
          playsinline>
+    <!-- Desktop/Tablet: Querformat, Handy: Hochformat -->
+    <source src="assets/intro.mp4" type="video/mp4" media="(min-width: 769px)">
+    <source src="assets/intro-mobil.mp4" type="video/mp4">
   </video>
   <div class="video-overlay-content">
     <h2 data-i18n="index.hero.title">VISUELLE GESCHICHTEN IN BEWEGUNG | VIDEOGRAFIE AUS KÖLN</h2>
