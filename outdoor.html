@@ -49,6 +49,11 @@
       height: 40vh;
     }
   }
+  /* Video-Player (Querformat) */
+  .reel-modal { z-index: 100000; }
+  .reel-modal .modal-content { width: min(92vw, 1100px, calc(82vh * 16 / 9)); max-width: none; aspect-ratio: 16 / 9; }
+  .reel-modal video { display: block; width: 100%; height: 100%; border-radius: 6px; }
+  .reel-modal .close-btn { top: -40px; right: 0; font-size: 30px; line-height: 1; }
   </style>
   <script>try{if(localStorage.getItem('nicisinger-cookie-consent')==='accepted'){var _l=document.createElement('link');_l.rel='stylesheet';_l.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap';document.head.appendChild(_l);}}catch(e){}</script>
 </head>
@@ -155,11 +160,11 @@
         </div>
       </a>
 
-      <a href="https://www.instagram.com/reel/DFcoUNht9qd/" target="_blank" class="video-item instagram-preview">
-        <img src="assets/thumbnails/outdoor-sri-lanka.jpg" alt="Sri Lanka Travel">
+      <a href="assets/outdoor-kanada.mp4" class="video-item instagram-preview reel-preview">
+        <img src="assets/thumbnails/outdoor-kanada.jpg" alt="Canada Travel">
         <div class="video-text-overlay">
-          <h3>Sri Lanka</h3>
-          <p>Content Trip</p>
+          <h3>Canada</h3>
+          <p>Rodeos, wildlife &amp; badlands</p>
         </div>
       </a>
 
@@ -240,6 +245,47 @@
     });
   }, { threshold: 0.2 });
   fadeElements.forEach(el => observer.observe(el));
+</script>
+
+<!-- Modal für lokale Videodateien -->
+<div class="video-modal reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="modal-content">
+    <button class="close-btn" id="closeReelModal" aria-label="Schließen">&times;</button>
+    <video id="reelVideo" controls playsinline preload="none"></video>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const modal = document.getElementById('reelModal');
+    const video = document.getElementById('reelVideo');
+    const closeBtn = document.getElementById('closeReelModal');
+    let opener = null;
+
+    document.querySelectorAll('.reel-preview').forEach(item => {
+      item.addEventListener('click', e => {
+        e.preventDefault();
+        opener = item;
+        video.src = item.getAttribute('href'); // Video wird erst beim Klick geladen
+        modal.style.display = 'flex';
+        closeBtn.focus();
+        video.play().catch(() => {});
+      });
+    });
+
+    function close() {
+      if (modal.style.display !== 'flex') return;
+      modal.style.display = 'none';
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      if (opener) opener.focus({ preventScroll: true });
+    }
+
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
 </script>
 
 <script>
