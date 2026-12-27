@@ -67,6 +67,11 @@
     .hamburger { display: none !important; }
     .preview-video { width: calc(100% + 40px); margin-left: -20px; height: 40vh; }
   }
+  /* Reel-Player (Hochformat) */
+  .reel-modal { z-index: 100000; }
+  .reel-modal .modal-content { width: min(88vw, calc(82vh * 9 / 16)); aspect-ratio: 9 / 16; }
+  .reel-modal video { display: block; width: 100%; height: 100%; border-radius: 6px; }
+  .reel-modal .close-btn { top: -40px; right: 0; font-size: 30px; line-height: 1; }
 </style>
   <script>try{if(localStorage.getItem('nicisinger-cookie-consent')==='accepted'){var _l=document.createElement('link');_l.rel='stylesheet';_l.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap';document.head.appendChild(_l);}}catch(e){}</script>
 </head>
@@ -203,12 +208,12 @@
 
 
     <!-- Video 4 -->
-    <a href="https://www.instagram.com/reel/DBjRv4osZxI/" target="_blank" class="video-item instagram-preview">
-  <img src="assets/thumbnails/brands-adobe.jpg" alt="Instagram Reel Adobe">
+    <a href="assets/adobe-color-mode.mp4" class="video-item instagram-preview reel-preview">
+  <img src="assets/thumbnails/brands-adobe-color-mode.jpg" alt="Reel Adobe – Color Mode und Object Matte">
 
   <div class="video-text-overlay">
     <h3>Adobe</h3>
-    <p>Generative Extend Feature</p>
+    <p>Color Mode &amp; Object Matte</p>
   </div>
 </a>
 
@@ -239,12 +244,12 @@
 </a>
 
     <!-- Video 7 – Highlight -->
-    <a href="https://www.instagram.com/reel/C7MuPkbNwJ0/" target="_blank" class="video-item instagram-preview">
-  <img src="assets/thumbnails/brands-surfnskate.jpg" alt="Instagram Reel Surfnskate">
+    <a href="https://www.instagram.com/reel/DBjRv4osZxI/" target="_blank" class="video-item instagram-preview">
+  <img src="assets/thumbnails/brands-adobe.jpg" alt="Instagram Reel Adobe">
 
   <div class="video-text-overlay">
-    <h3>Surfnskate</h3>
-    <p>Summer Closing</p>
+    <h3>Adobe</h3>
+    <p>Generative Extend Feature</p>
   </div>
 </a>
 
@@ -348,6 +353,47 @@ fadeElements.forEach(el => observer.observe(el));
     <iframe id="videoIframe" src="" frameborder="0" allowfullscreen></iframe>
   </div>
 </div>
+
+<!-- Modal für Reels (Hochformat, lokale Videodatei) -->
+<div class="video-modal reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Reel">
+  <div class="modal-content">
+    <button class="close-btn" id="closeReelModal" aria-label="Schließen">&times;</button>
+    <video id="reelVideo" controls playsinline preload="none"></video>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const modal = document.getElementById('reelModal');
+    const video = document.getElementById('reelVideo');
+    const closeBtn = document.getElementById('closeReelModal');
+    let opener = null;
+
+    document.querySelectorAll('.reel-preview').forEach(item => {
+      item.addEventListener('click', e => {
+        e.preventDefault();
+        opener = item;
+        video.src = item.getAttribute('href'); // Video wird erst beim Klick geladen
+        modal.style.display = 'flex';
+        closeBtn.focus();
+        video.play().catch(() => {});
+      });
+    });
+
+    function close() {
+      if (modal.style.display !== 'flex') return;
+      modal.style.display = 'none';
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      if (opener) opener.focus({ preventScroll: true });
+    }
+
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
+</script>
 
 <script>
   // Modal Elemente
